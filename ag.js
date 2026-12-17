@@ -63,9 +63,8 @@ async function arizaBildir(lab, cihaz, aciklama) {
   const kayit = { lab, cihaz, aciklama, durum: "acik", zaman: new Date().toISOString() };
   await istekGonder("PUT", `${AYAR.DUGUM}/${kimlik}`, kayit);
   return kimlik;
-
-
 }
+
 
 async function arizalariListele() {
   return (await istekGonder("GET", AYAR.DUGUM)) || {};
@@ -78,4 +77,3 @@ async function durumGuncelle(kimlik, durum) {
 async function arizaSil(kimlik) {
   await istekGonder("DELETE", `${AYAR.DUGUM}/${kimlik}`);
 }
-
